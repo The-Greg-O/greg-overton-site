@@ -10,25 +10,35 @@ export interface Role {
 }
 
 export const currentRole: Role = {
-  title: 'Head of Research Engineering',
-  company: 'Butlr Technologies',
-  companyUrl: 'https://butlr.com',
-  period: 'Jan 2026 — present',
+  title: 'Sr AI Infrastructure Engineer',
+  company: 'Stoke Space',
+  companyUrl: 'https://www.stokespace.com',
+  period: 'Jul 2026 — present',
   summary:
-    'I lead Butlr’s research engineering function, owning the path from concept through production for new technical capabilities across edge systems, data infrastructure, ML, and AI-native operations.',
+    'I guide Stoke Space’s adoption of AI and the strategic decisions that come with it: the infrastructure, tooling, and know-how that put AI to work across a company building fully reusable rockets.',
   highlights: [
-    'Pioneer the adoption of emerging technologies (AI, infrastructure, developer tooling), rapidly prototyping and evaluating new approaches for technical and commercial viability.',
-    'Design and unify cross-domain systems, integrating firmware, ingest, ML, and user-facing platforms into cohesive, scalable architectures.',
-    'Architect core platform infrastructure, including the edge-to-cloud ingest rearchitecture (MQTT-based, durable buffering, per-tenant routing) to support reliability at fleet scale.',
-    'Build AI-native operational systems, including agentic tooling, persistent Slack-based diagnostic agents, and Butlr’s open-source MCP server.',
-    'Lead the development and productionization of sensing and detection systems, including the Rust-based reimplementation of core algorithms for performance and reliability.',
-    'Translate exploratory research into production-grade systems, applying disciplined experimentation to validate scalability, cost, and business impact before deployment.',
-    'Act as the technical bridge across Engineering, Product, and customer-facing teams, ensuring new capabilities deliver real-world value and are maintainable in production.',
+    'Enablement: help engineers and teams across Stoke use AI tools well, so early experiments become everyday practice.',
+    'Tooling: build and run the AI infrastructure behind that work, including MCP servers, plugins, and agent harnesses that connect models to Stoke’s systems and data.',
+    'Frontier applications: explore what comes next, from physical AI to large agent swarms and agentic data analytics.',
   ],
   current: true,
 }
 
 export const priorRoles: Role[] = [
+  {
+    title: 'Head of Research Engineering',
+    company: 'Butlr Technologies',
+    companyUrl: 'https://butlr.com',
+    period: 'Jan 2026 — Jul 2026',
+    summary:
+      'Led Butlr’s research engineering function, owning the path from concept through production for new technical capabilities across edge systems, data infrastructure, ML, and AI-native operations.',
+    highlights: [
+      'Architected the edge-to-cloud ingest rearchitecture (MQTT-based, durable buffering, per-tenant routing) for reliability at fleet scale.',
+      'Built AI-native operational systems, including agentic tooling, persistent Slack-based diagnostic agents, and Butlr\u2019s open-source MCP server.',
+      'Led the Rust-based reimplementation of core sensing and detection algorithms for performance and reliability.',
+      'Prototyped and evaluated emerging technologies, turning exploratory research into production systems once scale, cost, and business impact were proven.',
+    ],
+  },
   {
     title: 'Principal Product & Solution Architect',
     company: 'Butlr Technologies',

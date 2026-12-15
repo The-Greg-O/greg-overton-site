@@ -1,3 +1,5 @@
+import { currentRole, priorRoles } from '@/data/roles'
+
 interface Cell {
   label: string
   value: string
@@ -5,11 +7,15 @@ interface Cell {
 }
 
 const CELLS: Cell[] = [
-  { label: 'Status', value: 'Active · Jan 2026 —', live: true },
-  { label: 'Roles', value: '05' },
-  { label: 'Tenure', value: '12 yrs' },
+  {
+    label: 'Status',
+    value: `Active · ${currentRole.period.split(' — ')[0] ?? currentRole.period} —`,
+    live: true,
+  },
+  { label: 'Roles', value: String(priorRoles.length + 1).padStart(2, '0') },
+  { label: 'Tenure', value: '13 yrs' },
   { label: 'Projects', value: '14+' },
-  { label: 'Domains', value: 'Aero · Sec · IoT' },
+  { label: 'Domains', value: 'Aero · AI · IoT' },
 ]
 
 export function Readout() {

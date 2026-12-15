@@ -29,9 +29,8 @@ export function Hero() {
         </div>
 
         <p className="max-w-[640px] text-[15px] leading-[1.55] text-fg-dim">
-          {siteConfig.author.name} is the {currentRole.title} at {siteConfig.author.employerName},
-          an anonymous thermal-sensing company for the built environment, based in{' '}
-          {siteConfig.author.location}.
+          {siteConfig.author.name} is a {currentRole.title} at {siteConfig.author.employerName},{' '}
+          {siteConfig.author.employerDescription}, based in {siteConfig.author.location}.
         </p>
 
         <blockquote className="surface-glass relative mt-2 max-w-[640px] rounded-[14px] px-6 py-5 font-sans text-[18px] leading-[1.5] text-[#e8eef3]">

@@ -28,7 +28,7 @@ function buildLlmsTxt(): string {
 
   return `# ${siteConfig.name}
 
-> ${author.name} is the ${currentRole.title} at ${author.employerName}, an anonymous thermal-sensing company for the built environment, based in ${author.location}. He builds real systems and integrations across IoT, edge systems, ML, and agentic AI.
+> ${author.name} is a ${currentRole.title} at ${author.employerName}, ${author.employerDescription}, based in ${author.location}. He leads AI adoption there and builds real systems and integrations across rocketry, IoT, edge systems, ML, and agentic AI.
 
 ## About
 - Name: ${author.name}

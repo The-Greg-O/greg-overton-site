@@ -1,8 +1,9 @@
 import { ImageResponse } from 'next/og'
 import { siteConfig } from '@/lib/constants'
+import { currentRole } from '@/data/roles'
 
 export const runtime = 'edge'
-export const alt = 'Greg Overton — Head of Research Engineering'
+export const alt = `Greg Overton — ${currentRole.title}`
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -92,9 +93,9 @@ export default function OpengraphImage() {
           }}
         >
           <span style={{ color: '#5dd3d6' }}>›</span>
-          <span>Head of Research Engineering</span>
+          <span>{currentRole.title}</span>
           <span style={{ color: '#4a5461' }}>·</span>
-          <span style={{ color: '#dfe6ee' }}>Butlr Technologies</span>
+          <span style={{ color: '#dfe6ee' }}>{currentRole.company}</span>
         </div>
         <div
           style={{

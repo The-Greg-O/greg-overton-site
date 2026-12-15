@@ -42,7 +42,7 @@ test.describe('Homepage', () => {
     await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused()
 
     const targets = [
-      page.locator('#profile').getByRole('link', { name: 'Butlr Technologies' }),
+      page.locator('#profile').getByRole('link', { name: 'Stoke Space' }),
       page.locator('#profile a.chip').nth(0),
       page.locator('#profile a.chip').nth(1),
     ]

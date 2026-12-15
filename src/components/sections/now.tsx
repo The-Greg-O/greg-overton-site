@@ -1,4 +1,5 @@
 import { currentRole } from '@/data/roles'
+import { siteConfig } from '@/lib/constants'
 import { SectionLabel } from '@/components/section-label'
 
 export function Now() {
@@ -28,7 +29,7 @@ export function Now() {
                 <span>{currentRole.company}</span>
               )}
               <span className="px-2 text-fg-ghost">·</span>
-              <span>Anonymous thermal sensing for the built environment</span>
+              <span>{siteConfig.author.employerDescription}</span>
             </div>
           </div>
           <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.24em] text-fg-mute">

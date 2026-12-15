@@ -32,15 +32,14 @@ describe('Hero', () => {
   it('keeps the employer link in the role line', () => {
     const section = renderProfile()
 
-    expect(within(section).getByRole('link', { name: 'Butlr Technologies' })).toHaveAttribute(
-      'href',
-      siteConfig.author.employerUrl
-    )
+    expect(
+      within(section).getByRole('link', { name: siteConfig.author.employerName })
+    ).toHaveAttribute('href', siteConfig.author.employerUrl)
   })
 
   it('gives the employer link a visible keyboard focus outline', () => {
     const section = renderProfile()
-    const link = within(section).getByRole('link', { name: 'Butlr Technologies' })
+    const link = within(section).getByRole('link', { name: siteConfig.author.employerName })
     const classes = link.className.split(/\s+/)
 
     expect(classes).toContain('focus-visible:outline')
