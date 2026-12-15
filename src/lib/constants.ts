@@ -42,10 +42,10 @@ export const siteConfig = {
 export type SiteConfig = typeof siteConfig
 
 export const sections = [
-  { id: 'now', label: 'Now' },
-  { id: 'career', label: 'Career' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'now', label: 'Now', heading: 'now-heading' },
+  { id: 'career', label: 'Career', heading: 'path' },
+  { id: 'projects', label: 'Projects', heading: 'work' },
+  { id: 'contact', label: 'Contact', heading: 'signal' },
 ] as const
 
 export type SectionId = (typeof sections)[number]['id']
@@ -56,6 +56,7 @@ export const profiles = [
 ] as const
 
 export const labels = {
+  current: 'Current role',
   skip: 'Skip to content',
   navigation: 'Page sections',
   portrait: `Caricature of ${siteConfig.name}`,

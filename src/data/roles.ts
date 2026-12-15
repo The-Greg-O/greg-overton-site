@@ -5,11 +5,9 @@ export interface Role {
   period: string
   summary?: string
   highlights?: string[]
-  current?: boolean
-  defaultOpen?: boolean
 }
 
-export const currentRole: Role = {
+export const currentRole = {
   title: 'Sr AI Infrastructure Engineer',
   company: 'Stoke Space',
   companyUrl: 'https://www.stokespace.com',
@@ -21,8 +19,16 @@ export const currentRole: Role = {
     'Tooling: build and run the AI infrastructure behind that work, including MCP servers, plugins, and agent harnesses that connect models to Stoke’s systems and data.',
     'Frontier applications: explore what comes next, from physical AI to large agent swarms and agentic data analytics.',
   ],
-  current: true,
-}
+} satisfies Role
+
+export const currentModules = currentRole.highlights.map((highlight, index) => {
+  const separator = highlight.indexOf(':')
+  const number = String(index + 1).padStart(2, '0')
+  return {
+    label: `${number} // ${highlight.slice(0, separator)}`,
+    body: highlight.slice(separator + 1).trim(),
+  }
+})
 
 export const priorRoles: Role[] = [
   {
@@ -49,7 +55,6 @@ export const priorRoles: Role[] = [
       'Bridged Engineering, Product, Sales, and Customer Success teams to translate customer needs into delivery.',
       'Led end-to-end implementation of bespoke customer solutions for enterprise accounts.',
     ],
-    defaultOpen: true,
   },
   {
     title: 'Field Applications Engineer',
@@ -93,7 +98,6 @@ export const priorRoles: Role[] = [
       'Section Chief, Nuclear Detonation Detection — managed the NUDET payload for a 34-satellite fleet including GPS Block III.',
       'S&T Portfolio Manager, F-35 Joint Program Office — $45M portfolio spanning 16 cutting-edge manufacturing, software, and production programs.',
     ],
-    defaultOpen: true,
   },
 ]
 

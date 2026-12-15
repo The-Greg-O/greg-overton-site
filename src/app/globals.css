@@ -159,3 +159,54 @@
     background-color: var(--accent);
   }
 }
+
+@layer components {
+  .period {
+    @apply w-fit rounded-full font-mono text-xs text-muted sm:border sm:border-line sm:bg-raised sm:px-3 sm:py-1;
+  }
+
+  .module {
+    @apply rounded-lg border-2 p-4;
+    border-color: color-mix(in srgb, var(--accent) 70%, var(--panel));
+    background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+  }
+
+  .module:nth-child(2) {
+    --accent: var(--sky);
+  }
+
+  .module:nth-child(3) {
+    --accent: var(--violet);
+  }
+
+  .module .label {
+    color: color-mix(in srgb, var(--accent) 70%, white);
+  }
+
+  .timeline {
+    @apply ml-1 border-l-2 border-line;
+    padding-left: var(--inset);
+    --inset: 1.25rem;
+  }
+
+  @screen sm {
+    .timeline {
+      --inset: 2rem;
+    }
+  }
+
+  .timeline > li {
+    @apply relative;
+  }
+
+  .timeline > li::before {
+    content: '';
+    @apply absolute top-6 size-3 -translate-x-1/2 rounded-sm bg-muted;
+    left: calc(-1 * var(--inset) - 3px);
+  }
+
+  .timeline > .acid::before {
+    @apply bg-acid;
+    box-shadow: 0 0 1rem var(--acid);
+  }
+}
