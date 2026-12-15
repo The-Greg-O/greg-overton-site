@@ -15,10 +15,14 @@ describe('section navigation', () => {
   })
 
   it('selects Contact even when it is too short to reach the header', () => {
-    expect(navigate(projects, { type: 'reached-bottom' })).toEqual({
+    expect(navigate(projects, { type: 'reached-bottom', filtering: false })).toEqual({
       view: 'section',
       id: 'contact',
     })
+  })
+
+  it('keeps Projects selected when a short result set fits above Contact', () => {
+    expect(navigate(projects, { type: 'reached-bottom', filtering: true })).toBe(projects)
   })
 
   it('preserves state within a section', () => {

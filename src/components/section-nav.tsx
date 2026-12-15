@@ -13,10 +13,15 @@ export function SectionNav() {
       .reverse()
       .map(({ id }) => ({ id, element: document.getElementById(id) }))
     const header = document.querySelector('header')
+    const projects = document.getElementById('projects')
 
     function update() {
       if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
-        dispatch({ type: 'reached-bottom' })
+        const projectsVisible =
+          projects && projects.getBoundingClientRect().top >= (header?.offsetHeight ?? 0)
+        const filtering =
+          location.hash === '#projects' || projects?.contains(document.activeElement)
+        dispatch({ type: 'reached-bottom', filtering: Boolean(projectsVisible && filtering) })
         return
       }
       const threshold = Math.max((header?.offsetHeight ?? 0) + 24, window.innerHeight / 3)
@@ -29,11 +34,15 @@ export function SectionNav() {
     update()
     window.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
+    window.addEventListener('hashchange', update)
+    window.addEventListener('focusin', update)
     const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(update)
     observer?.observe(document.body)
     return () => {
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
+      window.removeEventListener('hashchange', update)
+      window.removeEventListener('focusin', update)
       observer?.disconnect()
     }
   }, [])
