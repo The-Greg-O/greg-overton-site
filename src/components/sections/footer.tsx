@@ -3,7 +3,7 @@ import { Ticker } from '@/components/ticker'
 
 export function Footer() {
   return (
-    <footer className="mt-14 border-t border-line bg-background">
+    <footer className="relative mt-14 border-t border-line bg-background">
       <div className="shell label flex flex-wrap justify-between gap-4 py-6 text-muted motion-safe:pb-20">
         <span>
           © {siteConfig.copyrightYear} {siteConfig.name}
@@ -22,6 +22,7 @@ export function Footer() {
         </a>
       </div>
       <Ticker />
+      <span id="page-end" aria-hidden className="absolute bottom-0 left-0 size-px" />
     </footer>
   )
 }

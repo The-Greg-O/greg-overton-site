@@ -1,49 +1,59 @@
 'use client'
 
 import { useEffect, useReducer } from 'react'
-import { labels, sections } from '@/lib/constants'
-import { navigate } from '@/lib/navigation'
+import { labels, sections, type SectionId } from '@/lib/constants'
+import { activeSection, navigate } from '@/lib/navigation'
+
+const bandHeight = 64
 
 export function SectionNav() {
-  const [state, dispatch] = useReducer(navigate, { view: 'intro' })
-  const active = state.view === 'intro' ? 'now' : state.id
+  const [state, dispatch] = useReducer(navigate, { inBand: {}, atBottom: false })
+  const active = activeSection(state)
 
   useEffect(() => {
-    const targets = [...sections]
-      .reverse()
-      .map(({ id }) => ({ id, element: document.getElementById(id) }))
     const header = document.querySelector('header')
-    const projects = document.getElementById('projects')
+    const end = document.getElementById('page-end')
+    if (!header || !end || typeof IntersectionObserver === 'undefined') return
 
-    function update() {
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
-        const projectsVisible =
-          projects && projects.getBoundingClientRect().top >= (header?.offsetHeight ?? 0)
-        const filtering =
-          location.hash === '#projects' || projects?.contains(document.activeElement)
-        dispatch({ type: 'reached-bottom', filtering: Boolean(projectsVisible && filtering) })
-        return
-      }
-      const threshold = Math.max((header?.offsetHeight ?? 0) + 24, window.innerHeight / 3)
-      const section = targets.find(
-        ({ element }) => element && element.getBoundingClientRect().top <= threshold
-      )
-      dispatch({ type: 'scrolled', section: section?.id })
+    const targets = new Map<Element, SectionId>()
+    for (const { id } of sections) {
+      const element = document.getElementById(id)
+      if (element) targets.set(element, id)
     }
 
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-    window.addEventListener('hashchange', update)
-    window.addEventListener('focusin', update)
-    const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(update)
-    observer?.observe(document.body)
+    let band: IntersectionObserver | undefined
+    const observeBand = () => {
+      band?.disconnect()
+      const top = header.offsetHeight
+      const bottom = Math.max(0, document.documentElement.clientHeight - top - bandHeight)
+      band = new IntersectionObserver(
+        (entries, observer) => {
+          if (observer !== band) return
+          const changes: Partial<Record<SectionId, boolean>> = {}
+          for (const { target, isIntersecting } of entries) {
+            const id = targets.get(target)
+            if (id) changes[id] = isIntersecting
+          }
+          dispatch({ type: 'sections', changes })
+        },
+        { rootMargin: `${String(-top)}px 0px ${String(-bottom)}px 0px` }
+      )
+      for (const target of targets.keys()) band.observe(target)
+    }
+
+    const bottom = new IntersectionObserver((entries) => {
+      for (const entry of entries) dispatch({ type: 'bottom', visible: entry.isIntersecting })
+    })
+    bottom.observe(end)
+    const resize = new ResizeObserver(observeBand)
+    resize.observe(header)
+    window.addEventListener('resize', observeBand)
+
     return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-      window.removeEventListener('hashchange', update)
-      window.removeEventListener('focusin', update)
-      observer?.disconnect()
+      window.removeEventListener('resize', observeBand)
+      resize.disconnect()
+      band?.disconnect()
+      bottom.disconnect()
     }
   }, [])
 

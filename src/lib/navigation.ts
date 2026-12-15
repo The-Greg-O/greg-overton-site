@@ -1,13 +1,27 @@
-import type { SectionId } from '@/lib/constants'
+import { sections, type SectionId } from '@/lib/constants'
 
-export type NavigationState = { view: 'intro' } | { view: 'section'; id: SectionId }
+type Intersections = Partial<Record<SectionId, boolean>>
 
-export type NavigationEvent =
-  | { type: 'reached-bottom'; filtering: boolean }
-  | { type: 'scrolled'; section: SectionId | undefined }
+interface NavigationState {
+  inBand: Intersections
+  atBottom: boolean
+}
+
+type NavigationEvent =
+  | { type: 'sections'; changes: Intersections }
+  | { type: 'bottom'; visible: boolean }
 
 export function navigate(state: NavigationState, event: NavigationEvent): NavigationState {
-  const id = event.type === 'scrolled' ? event.section : event.filtering ? 'projects' : 'contact'
-  if (!id) return state.view === 'intro' ? state : { view: 'intro' }
-  return state.view === 'section' && state.id === id ? state : { view: 'section', id }
+  switch (event.type) {
+    case 'sections':
+      return { ...state, inBand: { ...state.inBand, ...event.changes } }
+    case 'bottom':
+      return { ...state, atBottom: event.visible }
+  }
+}
+
+const bottomUp = [...sections].reverse()
+
+export function activeSection({ inBand, atBottom }: NavigationState): SectionId {
+  return bottomUp.find(({ id }) => atBottom || inBand[id])?.id ?? sections[0].id
 }

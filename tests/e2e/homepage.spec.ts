@@ -32,6 +32,30 @@ test.describe('Homepage', () => {
     }
   })
 
+  test('tracks the band below the header when scrolling without a link', async ({ page }) => {
+    const current = page.locator('nav [aria-current]')
+    await page.evaluate(() => document.fonts.ready)
+    await page.evaluate(() => {
+      const projects = document.getElementById('projects')
+      const header = document.querySelector('header')
+      if (!projects || !header) throw new Error('Missing projects or header')
+      window.scrollTo(0, projects.offsetTop - header.offsetHeight - 90)
+    })
+    await expect(current).toHaveAttribute('href', '#career')
+    await page.evaluate(() => {
+      window.scrollBy(0, 60)
+    })
+    await expect(current).toHaveAttribute('href', '#projects')
+    await page.evaluate(() => {
+      window.scrollTo(0, document.body.scrollHeight)
+    })
+    await expect(current).toHaveAttribute('href', '#contact')
+    await page.evaluate(() => {
+      window.scrollBy(0, -100)
+    })
+    await expect(current).toHaveAttribute('href', '#projects')
+  })
+
   test('opens past highlights with the keyboard', async ({ page }) => {
     const role = page.locator('#career details').first()
     const summary = role.locator('summary')
@@ -47,6 +71,7 @@ test.describe('Homepage', () => {
     const projects = page.locator('#projects')
     const nav = page.locator('nav a[href="#projects"]')
     await nav.click()
+    await expect(nav).toHaveAttribute('aria-current', 'location')
     const cards = projects.getByRole('listitem')
     const count = await cards.count()
     const home = projects.getByRole('button', { name: /home & everyday/i })
@@ -55,13 +80,11 @@ test.describe('Homepage', () => {
     await expect(home).toHaveAttribute('aria-pressed', 'true')
     await expect(cards).toHaveCount(1)
     await expect(cards.first()).toContainText('Stoke Lair')
-    await expect(nav).toHaveAttribute('aria-current', 'location')
-    await page.locator('nav a[href="#contact"]').click()
     await expect(page.locator('nav a[href="#contact"]')).toHaveAttribute('aria-current', 'location')
-    await nav.click()
     await projects.getByRole('button', { name: /^all$/i }).press('Enter')
     await expect(cards).toHaveCount(count)
     await expect(home).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.locator('nav a[href="#contact"]')).not.toHaveAttribute('aria-current')
   })
 
   test('keeps navigation and content within a narrow phone screen', async ({ page }) => {
