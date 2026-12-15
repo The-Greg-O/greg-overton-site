@@ -56,6 +56,13 @@ export const profiles = [
 ] as const
 
 export const labels = {
+  all: 'All',
+  filter: 'Filter projects by category',
+  contact: 'LinkedIn and GitHub are the best ways to reach me.',
+  source: 'Source',
+  updated: 'Last updated',
+  pause: 'Pause ticker',
+  play: 'Resume ticker',
   current: 'Current role',
   skip: 'Skip to content',
   navigation: 'Page sections',
@@ -63,3 +70,12 @@ export const labels = {
   at: 'at',
   employerFocus: 'Fully reusable rockets',
 } as const
+
+export const tickerPhrases = [
+  siteConfig.author.employerName,
+  siteConfig.author.location,
+  'AI infrastructure',
+  'Robotics',
+  'Sailing',
+  'Rockets',
+]

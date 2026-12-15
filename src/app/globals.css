@@ -210,3 +210,93 @@
     box-shadow: 0 0 1rem var(--acid);
   }
 }
+
+@layer components {
+  .project {
+    --glow: 0.875rem;
+  }
+
+  .filter-chip,
+  .category {
+    @apply label rounded-full border px-3 py-1;
+    border-color: var(--accent);
+    background-color: color-mix(in srgb, var(--accent) 9%, var(--raised));
+    color: color-mix(in srgb, var(--accent) 72%, white);
+  }
+
+  .filter-chip {
+    @apply min-h-10 border-2;
+    box-shadow:
+      2px 2px 0 var(--accent),
+      0 0 0.75rem color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+
+  .filter-chip:first-child {
+    --accent: var(--foreground);
+  }
+
+  .filter-chip:hover {
+    @apply underline underline-offset-2;
+  }
+
+  .filter-chip[aria-pressed='true'] {
+    @apply text-background;
+    background-color: color-mix(in srgb, var(--accent) 80%, white);
+    box-shadow: none;
+  }
+
+  .ticker {
+    @apply relative overflow-hidden bg-background py-3 text-acid sm:text-sm;
+  }
+
+  .ticker::before {
+    content: '';
+    @apply absolute inset-x-0 top-0 h-1;
+    background: var(--signature);
+  }
+
+  .ticker-phrases {
+    @apply flex min-w-[100vw] shrink-0 items-center justify-around;
+  }
+
+  .ticker-phrases span {
+    @apply inline-flex items-center justify-around whitespace-nowrap;
+  }
+
+  .ticker-phrases span::after {
+    content: '';
+    @apply mx-6 size-4 bg-sky;
+    clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
+  }
+
+  .ticker-phrases span:nth-child(odd)::after {
+    @apply bg-acid;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ticker {
+      @apply fixed inset-x-0 bottom-0 z-10;
+    }
+
+    .ticker-track {
+      @apply flex w-max;
+      animation: marquee 48s linear infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-phrases {
+      @apply flex-wrap justify-center gap-y-2;
+    }
+
+    .ticker-phrases[aria-hidden='true'] {
+      @apply hidden;
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}

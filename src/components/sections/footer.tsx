@@ -1,37 +1,27 @@
-import { siteConfig } from '@/lib/constants'
+import { labels, siteConfig } from '@/lib/constants'
+import { Ticker } from '@/components/ticker'
 
-// Renders the page footer: author, year, last-updated label and Source/LinkedIn/GitHub links
 export function Footer() {
-  const year = new Date().getFullYear()
   return (
-    <footer className="mt-24 flex flex-wrap justify-between gap-6 border-t border-white/[0.07] pt-6 font-mono text-[10.5px] uppercase tracking-[0.22em] text-fg-mute">
-      <div>
-        {siteConfig.author.name} · &copy; {year} · Last updated {siteConfig.lastUpdatedLabel}
-      </div>
-      <div className="flex flex-wrap items-center gap-2.5">
-        <FooterLink href={siteConfig.links.repo}>Source</FooterLink>
-        <span aria-hidden className="text-fg-ghost">
-          /
+    <footer className="mt-14 border-t border-line bg-background">
+      <div className="shell label flex flex-wrap justify-between gap-4 py-6 text-muted motion-safe:pb-20">
+        <span>
+          © {new Date().getFullYear()} {siteConfig.name}
         </span>
-        <FooterLink href={siteConfig.author.linkedin}>LinkedIn</FooterLink>
-        <span aria-hidden className="text-fg-ghost">
-          /
+        <span>
+          {labels.updated}{' '}
+          <time dateTime={siteConfig.lastUpdated}>{siteConfig.lastUpdatedLabel}</time>
         </span>
-        <FooterLink href={siteConfig.author.github}>GitHub</FooterLink>
+        <a
+          className="hover:text-sky"
+          href={siteConfig.links.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {labels.source} <span aria-hidden>↗</span>
+        </a>
       </div>
+      <Ticker />
     </footer>
-  )
-}
-
-function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="border-b border-white/[0.07] pb-0.5 text-fg-dim transition-colors hover:border-[rgba(95,211,214,0.28)] hover:text-teal-soft focus-visible:outline-none"
-    >
-      {children}
-    </a>
   )
 }
