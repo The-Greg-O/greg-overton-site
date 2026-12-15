@@ -72,6 +72,8 @@ export const labels = {
   home: 'Go home',
   all: 'All',
   filter: 'Filter projects by category',
+  project: 'project',
+  projects: 'projects',
   contact: 'LinkedIn and GitHub are the best ways to reach me.',
   source: 'Source',
   updated: 'Last updated',

@@ -17,7 +17,9 @@ accessible, and the footer ticker can be paused. It stays still when reduced mot
 - Edit roles and education in `src/data/roles.ts`. The first colon in each current highlight
   separates its module heading from the body.
 - Edit projects and their category colors in `src/data/projects.ts`. The All view groups projects
-  under category headings in `projectThemes` order. Selecting a category hides the group heading.
+  under category headings in `projectThemes` order. Below the `md` breakpoint, each heading
+  toggles its project list. Selecting a category shows its cards directly. Returning to All
+  collapses every group on phones. Larger screens always show the cards in each visible group.
 - Edit the project photo strip and Contact portrait in `src/data/photos.ts`. Keep the original
   image dimensions and adjust the crop with `position`.
 - Edit profile details, navigation, labels, and ticker phrases in `src/lib/constants.ts`.

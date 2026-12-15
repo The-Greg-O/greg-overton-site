@@ -3,13 +3,15 @@ import type { Project } from '@/data/projects'
 interface ProjectCardProps {
   category: string
   project: Project
-  heading: 'h3' | 'h4'
+  grouped: boolean
 }
 
-export function ProjectCard({ category, project, heading: Heading }: ProjectCardProps) {
+export function ProjectCard({ category, project, grouped }: ProjectCardProps) {
+  const Heading = grouped ? 'h4' : 'h3'
+
   return (
-    <li className="frame project relative p-gutter">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <li className="frame project relative p-3 md:p-gutter">
+      <div className="project-meta" data-grouped={grouped}>
         <span className="category label">{category}</span>
         {project.note && <span className="label text-muted">{project.note}</span>}
         {project.url && (
@@ -18,7 +20,7 @@ export function ProjectCard({ category, project, heading: Heading }: ProjectCard
           </span>
         )}
       </div>
-      <Heading className="display mt-3 text-2xl md:mt-2.5 md:text-card">
+      <Heading className="display text-2xl md:text-card">
         {project.url ? (
           <a
             href={project.url}
@@ -32,7 +34,7 @@ export function ProjectCard({ category, project, heading: Heading }: ProjectCard
           project.name
         )}
       </Heading>
-      <p className="mt-2 text-copy leading-normal text-muted">{project.description}</p>
+      <p className="mt-1 text-copy leading-normal text-muted md:mt-2">{project.description}</p>
     </li>
   )
 }

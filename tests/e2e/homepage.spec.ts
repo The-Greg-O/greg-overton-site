@@ -90,6 +90,8 @@ test.describe('Homepage', () => {
   test('filters by keyboard, keeps focus and restores all cards', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 960 })
     const projects = page.locator('#projects')
+    await expect(projects.getByRole('button', { expanded: false })).toHaveCount(0)
+    await expect(projects.getByRole('list')).toHaveCount(5)
     const nav = page.locator('nav a[href="#projects"]')
     await nav.click()
     await expect(nav).toHaveAttribute('aria-current', 'location')
@@ -124,6 +126,10 @@ test.describe('Homepage', () => {
   test('keeps navigation and content within a narrow phone screen', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 })
     await page.evaluate(() => document.fonts.ready)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+    for (const toggle of await page.locator('#projects h3 button').all()) {
+      await toggle.click()
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
     for (const group of await page.locator('#projects ul').all()) {
       await expect(group).toHaveCSS('grid-template-columns', /^\d+(\.\d+)?px$/)
