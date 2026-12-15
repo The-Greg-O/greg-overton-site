@@ -16,6 +16,7 @@ export const siteConfig = {
     'Personal site of Greg Overton — engineer leading AI adoption at Stoke Space and building real systems across rocketry, sailing, IoT, and agentic AI.',
   url: process.env['NEXT_PUBLIC_SITE_URL'] ?? 'https://gregoverton.com',
   lastUpdated,
+  copyrightYear: new Date().getFullYear(),
   lastUpdatedLabel: new Intl.DateTimeFormat('en-US', {
     month: 'short',
     year: 'numeric',
@@ -26,6 +27,15 @@ export const siteConfig = {
     firstName,
     lastName,
     username: 'The-Greg-O',
+    topics: [
+      'Internet of Things',
+      'Edge computing',
+      'Machine learning',
+      'Agentic AI',
+      'Systems integration',
+      'Sailing technology',
+      'Rocketry',
+    ],
     location: 'Seattle, WA',
     coordinates: '47.6°N · 122.3°W',
     github: 'https://github.com/The-Greg-O',
@@ -56,6 +66,10 @@ export const profiles = [
 ] as const
 
 export const labels = {
+  missing: '404',
+  lost: 'Signal lost',
+  missingPage: 'The page you’re looking for doesn’t exist or has been moved.',
+  home: 'Go home',
   all: 'All',
   filter: 'Filter projects by category',
   contact: 'LinkedIn and GitHub are the best ways to reach me.',

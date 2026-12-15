@@ -1,3 +1,5 @@
+import { siteConfig } from '@/lib/constants'
+
 export interface Role {
   title: string
   company: string
@@ -9,8 +11,8 @@ export interface Role {
 
 export const currentRole = {
   title: 'Sr AI Infrastructure Engineer',
-  company: 'Stoke Space',
-  companyUrl: 'https://www.stokespace.com',
+  company: siteConfig.author.employerName,
+  companyUrl: siteConfig.author.employerUrl,
   period: 'Jul 2026 — present',
   summary:
     'I guide Stoke Space’s adoption of AI and the strategic decisions that come with it: the infrastructure, tooling, and know-how that put AI to work across a company building fully reusable rockets.',
@@ -23,6 +25,7 @@ export const currentRole = {
 
 export const currentModules = currentRole.highlights.map((highlight, index) => {
   const separator = highlight.indexOf(':')
+  if (separator < 1) throw new Error('Current role highlights need a label before the colon')
   const number = String(index + 1).padStart(2, '0')
   return {
     label: `${number} // ${highlight.slice(0, separator)}`,

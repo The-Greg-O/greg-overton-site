@@ -4,11 +4,6 @@ import { projectThemes } from '@/data/projects'
 
 export const dynamic = 'force-static'
 
-/**
- * `/llms.txt` — a concise, machine-readable summary for AI answer engines.
- * Generated from the same content models as the page (mirroring sitemap.ts) so
- * the facts and counts never drift from what the site actually shows.
- */
 function buildLlmsTxt(): string {
   const { author } = siteConfig
   const projectCount = projectThemes.reduce((sum, theme) => sum + theme.items.length, 0)

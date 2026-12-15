@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="mt-14 border-t border-line bg-background">
       <div className="shell label flex flex-wrap justify-between gap-4 py-6 text-muted motion-safe:pb-20">
         <span>
-          © {new Date().getFullYear()} {siteConfig.name}
+          © {siteConfig.copyrightYear} {siteConfig.name}
         </span>
         <span>
           {labels.updated}{' '}
