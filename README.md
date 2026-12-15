@@ -8,6 +8,21 @@ This repository is intentionally public: the site is both a portfolio and a smal
 sample. It emphasizes clean content modeling, strict TypeScript, accessible static rendering,
 production metadata, and repeatable quality gates.
 
+## Design and content
+
+The dark portfolio pairs a faint carbon weave with solid offset shadows. Green marks current work.
+Each project category has a distinct outline and a text label. The project filters are keyboard
+accessible, and the footer ticker can be paused. It stays still when reduced motion is enabled.
+
+- Edit roles and education in `src/data/roles.ts`. The first colon in each current highlight
+  separates its module heading from the body.
+- Edit projects and their category colors in `src/data/projects.ts`. The All view interleaves
+  categories while preserving the order of projects within each one.
+- Edit profile details, navigation, labels, and ticker phrases in `src/lib/constants.ts`.
+- The page self-hosts Barlow Condensed ExtraBold, IBM Plex Sans, and JetBrains Mono with
+  `next/font`. The Open Graph image and icons reuse the local Barlow file. Its
+  [SIL Open Font License](src/lib/fonts/OFL.txt) accompanies the font.
+
 ## Tech Stack
 
 - **Framework**: [Next.js 16](https://nextjs.org/) with App Router
@@ -52,20 +67,27 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | `pnpm test:e2e`      | Run Playwright tests against a production server |
 | `pnpm test:e2e:ui`   | Run Playwright with the interactive UI           |
 
+For the Chromium suite, install the browser once and run the production tests.
+
+```bash
+pnpm exec playwright install chromium
+pnpm test:e2e --project=chromium
+```
+
+Playwright builds and starts the site on port 3000 when no server is running there.
+Set `PORT` to use another port. With mise, prefix commands with
+`mise x pnpm@10.17.1 node@24 --` to use the same tools for pnpm and Git hooks.
+
 ## Project Structure
 
-```text
-src/
-├── app/             # Next.js App Router pages, metadata, icons, and sitemap
-├── components/      # Presentation components and page sections
-├── data/            # Portfolio content models for roles and projects
-└── lib/             # Site constants, fonts, and utility helpers
-
-tests/
-├── unit/            # Vitest coverage for utilities and metadata routes
-├── e2e/             # Playwright smoke tests across desktop and mobile browsers
-└── setup.ts         # Vitest setup importing jest-dom matchers
-```
+| Directory         | Contents                                                  |
+| ----------------- | --------------------------------------------------------- |
+| `src/app/`        | Pages, theme, metadata routes, and generated images       |
+| `src/components/` | Page sections and interactive controls                    |
+| `src/data/`       | Roles and project themes                                  |
+| `src/lib/`        | Constants, fonts, image helpers, and pure reducers        |
+| `tests/unit/`     | Vitest tests for reducers, components, and metadata       |
+| `tests/e2e/`      | Playwright navigation, keyboard, layout, and route checks |
 
 ## Code Quality
 

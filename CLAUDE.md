@@ -15,26 +15,18 @@ work samples and should be treated that way:
 
 ## Commands
 
-```bash
-# Development
-pnpm dev                    # Start dev server with Turbopack
-pnpm build                  # Production build
-pnpm start                  # Start production server
+Use Node 22+ and pnpm 10+. With mise, prefix pnpm and Git commands with
+`mise x pnpm@10.17.1 node@24 --` so the same pnpm is available inside Husky.
 
-# Code quality
-pnpm lint                   # ESLint, zero warnings allowed
-pnpm lint:fix               # ESLint with auto-fix
-pnpm format                 # Prettier format all files
-pnpm format:check           # Check formatting
-pnpm typecheck              # TypeScript type check
-
-# Testing
-pnpm test                   # Run Vitest in watch mode
-pnpm test --run             # Run Vitest once
-pnpm test:coverage          # Run Vitest coverage
-pnpm test:e2e               # Run Playwright E2E tests
-pnpm test:e2e:ui            # Playwright UI mode
-```
+| Task              | Commands                                                                         |
+| ----------------- | -------------------------------------------------------------------------------- |
+| Local development | `pnpm dev`                                                                       |
+| Production        | `pnpm build`, then `pnpm start`                                                  |
+| Static checks     | `pnpm typecheck`, `pnpm lint`, `pnpm format:check`                               |
+| Automatic fixes   | `pnpm lint:fix`, `pnpm format`                                                   |
+| Unit tests        | `pnpm test --run` or `pnpm test` for watch mode                                  |
+| Chromium          | `pnpm exec playwright install chromium`, then `pnpm test:e2e --project=chromium` |
+| All browsers      | `pnpm test:e2e` or `pnpm test:e2e:ui`                                            |
 
 ## Architecture
 
@@ -56,30 +48,35 @@ and static content modules.
 
 - `tests/unit/` - Vitest unit tests (jsdom environment, uses `@testing-library/react`)
 - `tests/e2e/` - Playwright smoke tests (runs against the production server on `localhost:3000`)
-- `tests/setup.ts` - Vitest setup importing jest-dom matchers
+- `tests/setup.ts` - Vitest setup for jest-dom matchers and cleanup
 
 ### Styling
 
-Tailwind handles layout and most component styling. `src/app/globals.css` owns base styles, design
-tokens, and a small set of reusable visual utilities such as `surface-glass`, `chip`, and image
-plate treatments.
+The site is dark only. Tailwind maps the CSS variables in `src/app/globals.css` to utility
+classes. Use `frame` for bordered panels with a hard shadow and `lit` for a soft glow. Keep
+past roles neutral and the current role green. Project colors belong in `themeColors` in
+`src/data/projects.ts`. Reserve the three-color gradient for the name and ticker rules.
 
-The site is dark by design via the root `dark` class and `color-scheme`; there is no runtime theme
-provider.
+Use Barlow Condensed ExtraBold for headings, IBM Plex Sans for body copy and JetBrains Mono
+for labels and dates. Keep the license with the local Barlow font. The generated images use
+the same font file.
 
 ### Metadata
 
 - `src/lib/constants.ts` is the source of truth for canonical URL, author metadata, and update date.
 - `src/app/layout.tsx` owns page metadata.
-- `src/app/sitemap.ts` publishes the sitemap consumed by `public/robots.txt`.
-- `src/app/opengraph-image.tsx`, `icon.tsx`, and `apple-icon.tsx` generate dynamic image assets.
+- `src/app/sitemap.ts` publishes the sitemap advertised by `src/app/robots.ts`.
+- `src/app/opengraph-image.tsx`, `icon.tsx`, and `apple-icon.tsx` generate static PNGs at build time.
+- `src/app/llms.txt/route.ts` and the JSON-LD graph share the page’s content models.
 
 ## Code Conventions
 
 - Use `type` imports: `import { type Foo } from 'bar'` (enforced by ESLint).
 - Prefix intentionally unused variables with `_`: `_unusedVar`.
 - Add `'use client'` only for components that need client-side behavior.
-- Keep content changes in `src/data` when possible.
+- Keep copy and dates in `src/data/` or `src/lib/constants.ts`. Preserve the label and colon in each current role highlight.
+- Use native disclosures for past roles. Model other interaction with typed states, events, and pure reducers. Test transitions independently.
+- Keep source and tests free of code comments. Use descriptive names and small functions.
 - Avoid dead scaffold files; if a type or helper has no consumer, remove it.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/) and are checked by commitlint.
 
