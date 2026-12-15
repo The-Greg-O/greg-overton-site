@@ -18,6 +18,8 @@ accessible, and the footer ticker can be paused. It stays still when reduced mot
   separates its module heading from the body.
 - Edit projects and their category colors in `src/data/projects.ts`. The All view groups projects
   under category headings in `projectThemes` order. Selecting a category hides the group heading.
+- Edit the project photo strip and Contact portrait in `src/data/photos.ts`. Keep the original
+  image dimensions and adjust the crop with `position`.
 - Edit profile details, navigation, labels, and ticker phrases in `src/lib/constants.ts`.
 - The page self-hosts Barlow Condensed ExtraBold, IBM Plex Sans, and JetBrains Mono with
   `next/font`. The Open Graph image and icons reuse the local Barlow file. Its
@@ -84,7 +86,7 @@ Set `PORT` to use another port. With mise, prefix commands with
 | ----------------- | --------------------------------------------------------- |
 | `src/app/`        | Pages, theme, metadata routes, and generated images       |
 | `src/components/` | Page sections and interactive controls                    |
-| `src/data/`       | Roles and project themes                                  |
+| `src/data/`       | Roles, project themes, and photos                         |
 | `src/lib/`        | Constants, fonts, image helpers, and pure reducers        |
 | `tests/unit/`     | Vitest tests for reducers, components, and metadata       |
 | `tests/e2e/`      | Playwright navigation, keyboard, layout, and route checks |

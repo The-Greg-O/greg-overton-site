@@ -21,6 +21,27 @@ test.describe('Homepage', () => {
     }
   })
 
+  test('loads the caricature, project scenes and one real portrait at Contact', async ({
+    page,
+  }) => {
+    const photos = [
+      ['#profile', 'Caricature of Greg Overton'],
+      ['#projects', 'Fleet racing on the Salish Sea with Mount Rainier in the background'],
+      ['#projects', 'Climber on a snowy Himalayan ridge'],
+      ['#projects', 'Hands guiding a router on a workbench'],
+      ['#contact', 'Greg Overton'],
+    ] as const
+
+    for (const [section, name] of photos) {
+      const image = page.getByRole('img', { name, exact: true })
+      await expect(image).toHaveCount(1)
+      await expect(page.locator(section).getByRole('img', { name, exact: true })).toBeVisible()
+      await image.scrollIntoViewIfNeeded()
+      await expect(image).toBeInViewport()
+      await image.evaluate((element: HTMLImageElement) => element.decode())
+    }
+  })
+
   test('tracks each section and returns to Now above the timeline', async ({ page }) => {
     const nav = page.getByRole('navigation')
     for (const id of ['now', 'career', 'projects', 'contact', 'now']) {
