@@ -4,8 +4,12 @@ if (Number.isNaN(lastUpdatedDate.getTime())) {
   throw new Error(`siteConfig.lastUpdated is not a valid ISO date: ${lastUpdated}`)
 }
 
+const firstName = 'Greg'
+const lastName = 'Overton'
+const name = `${firstName} ${lastName}`
+
 export const siteConfig = {
-  name: 'Greg Overton',
+  name,
   tagline:
     'I bring complex systems together and turn them into products that actually work in the real world, for the business and the people who use them.',
   description:
@@ -18,7 +22,10 @@ export const siteConfig = {
     timeZone: 'UTC',
   }).format(lastUpdatedDate),
   author: {
-    name: 'Greg Overton',
+    name,
+    firstName,
+    lastName,
+    username: 'The-Greg-O',
     location: 'Seattle, WA',
     coordinates: '47.6°N · 122.3°W',
     github: 'https://github.com/The-Greg-O',
@@ -33,3 +40,25 @@ export const siteConfig = {
 } as const
 
 export type SiteConfig = typeof siteConfig
+
+export const sections = [
+  { id: 'now', label: 'Now' },
+  { id: 'career', label: 'Career' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' },
+] as const
+
+export type SectionId = (typeof sections)[number]['id']
+
+export const profiles = [
+  { label: 'LinkedIn', href: siteConfig.author.linkedin },
+  { label: 'GitHub', href: siteConfig.author.github },
+] as const
+
+export const labels = {
+  skip: 'Skip to content',
+  navigation: 'Page sections',
+  portrait: `Caricature of ${siteConfig.name}`,
+  at: 'at',
+  employerFocus: 'Fully reusable rockets',
+} as const

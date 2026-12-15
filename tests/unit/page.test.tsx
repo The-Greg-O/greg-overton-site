@@ -1,9 +1,6 @@
 import { render } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import HomePage from '@/app/page'
-
-vi.mock('@/components/side-rail', () => ({ SideRail: () => null }))
-vi.mock('@/components/readout', () => ({ Readout: () => null }))
 
 describe('HomePage skip link', () => {
   it('has the skip link as the first link, targeting #main', () => {

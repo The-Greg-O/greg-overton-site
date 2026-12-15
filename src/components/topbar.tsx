@@ -1,23 +1,26 @@
+import { SectionNav } from '@/components/section-nav'
 import { siteConfig } from '@/lib/constants'
 
 export function Topbar() {
+  const { firstName, lastName, location, coordinates } = siteConfig.author
   return (
-    <div className="surface-glass mb-14 flex flex-wrap items-center justify-between gap-3 rounded-[10px] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-fg-mute">
-      <div className="flex items-center gap-[18px]">
-        <span aria-hidden className="status-dot" />
-        <span>
-          <span className="text-teal-soft">Log 00</span> · Profile
-        </span>
-        <span className="text-fg-ghost">/</span>
-        <span>
-          Status · <span className="font-medium text-foreground">Online</span>
-        </span>
+    <header className="sticky top-0 z-20 border-b border-line bg-background">
+      <div className="shell flex min-h-[var(--header-height)] flex-wrap items-center justify-between gap-x-2 gap-y-2 py-3 sm:justify-start sm:gap-x-6">
+        <a
+          href="#main"
+          className="frame lit acid dual display px-3 py-1 text-lg text-acid sm:px-4 sm:py-2 sm:text-2xl sm:leading-none"
+        >
+          {firstName} <span className="sm:block">{lastName}</span>
+        </a>
+        <SectionNav />
+        <div className="flex gap-3 sm:ml-auto sm:hidden md:flex">
+          <span className="tag">
+            <span aria-hidden className="size-2 rounded-full bg-acid" />
+            {location}
+          </span>
+          <span className="tag hidden lg:inline-flex">{coordinates}</span>
+        </div>
       </div>
-      <div className="flex items-center gap-[18px]">
-        <span>{siteConfig.author.coordinates}</span>
-        <span className="text-fg-ghost">/</span>
-        <span>{siteConfig.author.location}</span>
-      </div>
-    </div>
+    </header>
   )
 }
