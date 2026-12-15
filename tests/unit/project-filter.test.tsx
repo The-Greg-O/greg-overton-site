@@ -17,6 +17,21 @@ describe('project filter transitions', () => {
 })
 
 describe('project filter controls', () => {
+  it('groups cards under their category headings in theme and item order', () => {
+    const { getAllByRole } = render(<Projects />)
+    const headings = getAllByRole('heading').map((heading) => [
+      heading.tagName,
+      heading.textContent,
+    ])
+    expect(headings).toEqual([
+      ['H2', 'Projects'],
+      ...projectThemes.flatMap(({ label, items }) => [
+        ['H3', label],
+        ...items.map(({ name }) => ['H4', name]),
+      ]),
+    ])
+  })
+
   it('displays every project by default and only matching cards after selection', () => {
     const { getByRole, getAllByRole } = render(<Projects />)
     const total = projectThemes.flatMap(({ items }) => items).length
@@ -28,12 +43,14 @@ describe('project filter controls', () => {
       fireEvent.click(button)
       expect(getByRole('button', { pressed: true })).toBe(button)
       expect(getAllByRole('listitem')).toHaveLength(items.length)
+      expect(getAllByRole('heading', { level: 3 })).toHaveLength(items.length)
       for (const { name } of items) {
         expect(getByRole('heading', { name, level: 3 })).toBeVisible()
       }
     }
     fireEvent.click(all)
     expect(getByRole('button', { pressed: true })).toBe(all)
+    expect(getAllByRole('heading', { level: 3 })).toHaveLength(projectThemes.length)
     expect(getAllByRole('listitem')).toHaveLength(total)
   })
 })

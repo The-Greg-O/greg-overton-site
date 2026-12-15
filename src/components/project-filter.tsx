@@ -1,18 +1,18 @@
 'use client'
 
-import { useReducer, type ReactNode } from 'react'
-import { type ThemeKey, type ProjectTheme, themeColors } from '@/data/projects'
+import { useReducer, type CSSProperties } from 'react'
+import { ProjectCard } from '@/components/project-card'
+import { projectThemes, themeColors, type ThemeKey } from '@/data/projects'
 import { labels } from '@/lib/constants'
 import { filterProjects } from '@/lib/project-filter'
 
-interface FilterProps {
-  categories: Pick<ProjectTheme, 'key' | 'label'>[]
-  cards: { category: ThemeKey; content: ReactNode }[]
+function accent(key: ThemeKey): CSSProperties & { '--accent': string } {
+  return { '--accent': themeColors[key] }
 }
 
-export function ProjectFilter({ categories, cards }: FilterProps) {
+export function ProjectFilter() {
   const [state, dispatch] = useReducer(filterProjects, { view: 'all' })
-  const visible = cards.filter(({ category }) => state.view === 'all' || state.key === category)
+  const visible = projectThemes.filter(({ key }) => state.view === 'all' || state.key === key)
 
   return (
     <>
@@ -27,12 +27,12 @@ export function ProjectFilter({ categories, cards }: FilterProps) {
         >
           {labels.all}
         </button>
-        {categories.map(({ key, label }) => (
+        {projectThemes.map(({ key, label }) => (
           <button
             key={key}
             type="button"
             className="filter-chip"
-            style={{ '--accent': themeColors[key] } as React.CSSProperties}
+            style={accent(key)}
             aria-pressed={state.view === 'category' && state.key === key}
             onClick={() => {
               dispatch({ type: 'select', key })
@@ -42,9 +42,25 @@ export function ProjectFilter({ categories, cards }: FilterProps) {
           </button>
         ))}
       </div>
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map(({ content }) => content)}
-      </ul>
+      <div className="space-y-9">
+        {visible.map(({ key, label, items }) => (
+          <div key={key} style={accent(key)}>
+            {state.view === 'all' && (
+              <h3 className="label mb-3 text-sm text-[color:var(--accent)]">{label}</h3>
+            )}
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {items.map((project) => (
+                <ProjectCard
+                  key={project.name}
+                  category={label}
+                  project={project}
+                  heading={state.view === 'all' ? 'h4' : 'h3'}
+                />
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </>
   )
 }

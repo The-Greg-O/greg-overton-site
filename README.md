@@ -16,8 +16,8 @@ accessible, and the footer ticker can be paused. It stays still when reduced mot
 
 - Edit roles and education in `src/data/roles.ts`. The first colon in each current highlight
   separates its module heading from the body.
-- Edit projects and their category colors in `src/data/projects.ts`. The All view interleaves
-  categories while preserving the order of projects within each one.
+- Edit projects and their category colors in `src/data/projects.ts`. The All view groups projects
+  under category headings in `projectThemes` order. Selecting a category hides the group heading.
 - Edit profile details, navigation, labels, and ticker phrases in `src/lib/constants.ts`.
 - The page self-hosts Barlow Condensed ExtraBold, IBM Plex Sans, and JetBrains Mono with
   `next/font`. The Open Graph image and icons reuse the local Barlow file. Its

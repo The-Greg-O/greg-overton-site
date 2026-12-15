@@ -68,7 +68,9 @@ test.describe('Homepage', () => {
     await page.setViewportSize({ width: 320, height: 640 })
     await page.evaluate(() => document.fonts.ready)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
-    await expect(page.locator('#projects ul')).toHaveCSS('grid-template-columns', /^\d+(\.\d+)?px$/)
+    for (const group of await page.locator('#projects ul').all()) {
+      await expect(group).toHaveCSS('grid-template-columns', /^\d+(\.\d+)?px$/)
+    }
     await page.locator('nav a[href="#projects"]').click()
     await expect(page.locator('#projects h2')).toBeInViewport()
   })
