@@ -1,90 +1,55 @@
-import { education, priorRoles } from '@/data/roles'
-import { SectionLabel } from '@/components/section-label'
+import { Section } from '@/components/section'
+import { currentRole, education, priorRoles, type Role } from '@/data/roles'
+
+function RoleHeading({ role }: { role: Role }) {
+  return (
+    <span className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-inset">
+      <span className="flex flex-1 flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="display text-xl group-[.acid]:text-acid sm:text-2xl md:text-card">
+          {role.company}
+        </span>
+        <span className="leading-snug">{role.title}</span>
+      </span>
+      <span className="period">{role.period}</span>
+    </span>
+  )
+}
 
 export function Career() {
   return (
-    <section aria-labelledby="path-heading">
-      <SectionLabel id="path" index="02" name="Path" stamp="Aerospace · Security · IoT" />
-      <p className="mb-7 max-w-[680px] text-[15px] leading-[1.6] text-fg-dim">
-        Across roles at{' '}
-        <strong className="font-medium text-foreground">
-          Butlr Technologies, Palo Alto Networks, Rapid7, and the United States Air Force
-        </strong>
-        , the thread has been{' '}
-        <strong className="font-medium text-foreground">
-          cross-functional technical leadership
-        </strong>{' '}
-        at the intersection of hardware, software, and whoever&rsquo;s on the other end of the thing
-        being built.
-      </p>
-
-      <div className="surface-glass flex flex-col overflow-hidden rounded-2xl">
-        {priorRoles.map((role, i) => {
-          const n = String(i + 1).padStart(2, '0')
-          const active = role.defaultOpen === true
-          return (
-            <details
-              key={`${role.company}-${role.title}`}
-              {...(role.defaultOpen ? { open: true } : {})}
-              className="group border-t border-white/[0.07] first:border-t-0"
-            >
-              <summary className="grid cursor-pointer grid-cols-[36px_1fr_24px] items-baseline gap-4 px-6 py-[18px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-teal md:grid-cols-[56px_1fr_200px_24px] md:gap-6">
-                <span
-                  className={[
-                    'font-mono text-[11px] tracking-[0.2em]',
-                    active ? 'text-teal' : 'text-fg-mute',
-                  ].join(' ')}
-                >
-                  {n}
+    <Section id="career">
+      <ol className="timeline grid gap-inset">
+        <li className="frame acid lit group flex p-inset">
+          <RoleHeading role={currentRole} />
+        </li>
+        {priorRoles.map((role) => (
+          <li key={role.title} className="frame">
+            <details className="group">
+              <summary className="flex cursor-pointer items-center gap-3 rounded-lg p-inset hover:bg-raised">
+                <RoleHeading role={role} />
+                <span aria-hidden className="font-mono text-xl group-open:hidden">
+                  +
                 </span>
-                <div>
-                  <div className="text-[15px] font-medium leading-snug tracking-[-0.005em] text-[#eef4f8]">
-                    {role.title}
-                  </div>
-                  <div className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.22em] text-fg-dim">
-                    {role.company}
-                  </div>
-                </div>
-                <span className="hidden text-right font-mono text-[10.5px] uppercase tracking-[0.22em] text-fg-mute md:block">
-                  {role.period}
-                </span>
-                <span
-                  aria-hidden
-                  className="justify-self-end font-mono text-[11px] text-fg-mute transition-transform duration-200 group-open:rotate-90 group-open:text-teal motion-reduce:transition-none"
-                >
-                  ▸
+                <span aria-hidden className="hidden font-mono text-xl group-open:inline">
+                  −
                 </span>
               </summary>
-              <div className="border-t border-dashed border-white/[0.07] px-6 pb-6 pt-3.5 text-[14px] leading-[1.6] text-[#c9d4dd] md:pl-[104px]">
-                {role.summary && <p className="m-0 mb-2.5 text-fg-dim">{role.summary}</p>}
-                {role.highlights && (
-                  <ul className="m-0 mt-2 list-none p-0">
-                    {role.highlights.map((h) => (
-                      <li
-                        key={h}
-                        className="grid grid-cols-[14px_1fr] gap-3 border-t border-white/[0.07] py-2 first:border-t-0"
-                      >
-                        <span aria-hidden className="mt-2.5 block h-px w-2.5 bg-teal opacity-60" />
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+              <div className="space-y-3 border-t border-line p-inset text-copy leading-normal">
+                {role.summary && <p>{role.summary}</p>}
+                <ul className="list-disc space-y-2 pl-5 marker:text-muted">
+                  {role.highlights?.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
               </div>
             </details>
-          )
-        })}
-
-        <div className="grid grid-cols-[36px_1fr] items-baseline gap-4 border-t border-white/[0.07] px-6 py-[18px] md:grid-cols-[56px_1fr] md:gap-6">
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-fg-mute">Edu</span>
-          <div className="text-[14.5px] text-[#eef4f8]">
-            {education.school}
-            <span className="ml-2 font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim">
-              {education.degrees.join(' · ')}
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
+          </li>
+        ))}
+        <li className="frame flex flex-wrap items-baseline gap-x-3 gap-y-1 p-inset">
+          <span className="display text-xl sm:text-2xl md:text-card">{education.school}</span>
+          <span>{education.degrees.join(' · ')}</span>
+        </li>
+      </ol>
+    </Section>
   )
 }
