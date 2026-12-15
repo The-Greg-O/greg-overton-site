@@ -22,7 +22,7 @@ export default function HomePage() {
         {labels.skip}
       </a>
       <Topbar />
-      <main id="main" tabIndex={-1} className="shell space-y-14 focus:outline-none">
+      <main id="main" tabIndex={-1} className="shell space-y-section focus:outline-none">
         <Hero />
         <Now />
         <Career />

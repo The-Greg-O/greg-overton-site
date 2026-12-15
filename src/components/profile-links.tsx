@@ -2,7 +2,7 @@ import { profiles } from '@/lib/constants'
 
 export function ProfileLinks() {
   return (
-    <div className="flex flex-wrap gap-5">
+    <div className="flex flex-wrap gap-gutter">
       {profiles.map(({ href, label }, index) => (
         <a
           key={href}
@@ -14,6 +14,7 @@ export function ProfileLinks() {
           {label}
           <svg
             aria-hidden
+            className="md:size-4"
             width="18"
             height="18"
             viewBox="0 0 18 18"

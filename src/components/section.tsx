@@ -7,8 +7,8 @@ export function Section({ id, children }: { id: SectionId; children: ReactNode }
 
   return (
     <section id={id} aria-labelledby={section.heading}>
-      <div className="mb-5 flex items-center gap-4">
-        <h2 id={section.heading} className="display text-4xl">
+      <div className="mb-gutter flex items-center gap-inset">
+        <h2 id={section.heading} className="display text-4xl md:text-section">
           {section.label}
         </h2>
         {id === 'now' && (

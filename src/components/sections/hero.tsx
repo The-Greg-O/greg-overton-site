@@ -13,13 +13,13 @@ export function Hero() {
           alt={labels.portrait}
           width={366}
           height={366}
-          sizes="(max-width: 1152px) 36vw, 385px"
+          sizes="(min-width: 64rem) 342px, (min-width: 40rem) calc(36vw - 1.69rem), calc(36vw - 1.15rem)"
           className="w-full"
           preload
         />
       </div>
-      <div className="intro grid gap-5">
-        <p className="frame acid lit display p-4 text-2xl leading-tight lg:text-3xl lg:leading-none">
+      <div className="intro grid gap-gutter">
+        <p className="frame acid lit display p-inset text-2xl leading-tight md:text-card lg:text-role lg:leading-none">
           {currentRole.title}
           <br />
           {labels.at}{' '}
@@ -33,7 +33,9 @@ export function Hero() {
           </a>{' '}
           — {labels.employerFocus}
         </p>
-        <p className="frame sky lit p-4 leading-relaxed">{siteConfig.tagline}</p>
+        <p className="frame sky lit p-inset leading-relaxed md:leading-normal">
+          {siteConfig.tagline}
+        </p>
         <ProfileLinks />
       </div>
     </section>

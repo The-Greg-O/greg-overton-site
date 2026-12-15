@@ -5,6 +5,17 @@ const config: Config = {
   darkMode: 'class',
   theme: {
     extend: {
+      spacing: {
+        inset: 'var(--inset)',
+        gutter: 'var(--gutter)',
+        section: 'var(--section-gap)',
+      },
+      fontSize: {
+        copy: '0.9375rem',
+        card: ['1.3125rem', '1.25'],
+        role: ['1.625rem', '1.15'],
+        section: ['2rem', '1.1'],
+      },
       fontFamily: {
         display: ['var(--font-display)', 'Impact', 'sans-serif'],
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],

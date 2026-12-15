@@ -61,6 +61,11 @@ Use Barlow Condensed ExtraBold for headings, IBM Plex Sans for body copy and Jet
 for labels and dates. Keep the license with the local Barlow font. The generated images use
 the same font file.
 
+Use the responsive `inset`, `gutter` and `section` spacing tokens for card padding and gaps.
+Keep body copy at least 15px and preserve mobile type sizes when adjusting the desktop layout.
+Photo sources, dimensions, captions and crop positions live in `src/data/photos.ts`. Use square
+corners and neutral frames for photos. Only the hero caricature is preloaded.
+
 ### Metadata
 
 - `src/lib/constants.ts` is the source of truth for canonical URL, author metadata, and update date.

@@ -16,12 +16,27 @@
     --signature: linear-gradient(90deg, var(--acid), var(--sky), var(--violet));
     --accent: var(--line);
     --offset: 5px;
+    --inset: 1rem;
+    --gutter: 1.25rem;
+    --section-gap: 3.5rem;
+    --edge-strength: 100%;
     --header-height: 7.25rem;
   }
 
   @screen sm {
     :root {
       --header-height: 6.5rem;
+    }
+  }
+
+  @screen md {
+    :root {
+      --header-height: 5.75rem;
+      --offset: 4px;
+      --inset: 0.875rem;
+      --gutter: 1.125rem;
+      --section-gap: 3rem;
+      --edge-strength: 90%;
     }
   }
 
@@ -37,7 +52,7 @@
   }
 
   body {
-    @apply min-h-screen bg-background text-foreground antialiased;
+    @apply min-h-screen bg-background text-foreground antialiased md:text-copy;
     background-image:
       repeating-linear-gradient(135deg, #ffffff04 0 2px, transparent 2px 6px),
       linear-gradient(45deg, #0002 25%, transparent 25% 75%, #0002 75%);
@@ -65,7 +80,7 @@
 
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-9;
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
   }
 
   .display {
@@ -86,14 +101,14 @@
 
   .frame {
     @apply rounded-lg border-2 bg-panel;
-    border-color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) var(--edge-strength), var(--panel));
     box-shadow:
       var(--offset) var(--offset) 0 var(--shadow, var(--accent)),
       0 0 var(--glow, 0px) color-mix(in srgb, var(--accent) 32%, transparent);
   }
 
   .lit {
-    --glow: 1.5rem;
+    --glow: var(--gutter);
   }
 
   .dual {
@@ -101,11 +116,11 @@
   }
 
   .tag {
-    @apply label inline-flex items-center gap-2 rounded-lg border border-line bg-panel px-3 py-2 text-muted;
+    @apply label inline-flex items-center gap-2 rounded-lg border border-line bg-panel px-3 py-2 text-muted md:px-2.5 md:py-1.5;
   }
 
   .nav-link {
-    @apply flex min-h-8 flex-1 items-center justify-center rounded-full px-2 text-xs hover:text-sky sm:px-4 sm:text-sm;
+    @apply flex min-h-8 flex-1 items-center justify-center rounded-full px-2 text-xs hover:text-sky sm:px-4 sm:text-sm md:px-inset md:text-xs;
   }
 
   .nav-link[aria-current] {
@@ -113,7 +128,7 @@
   }
 
   .hero {
-    @apply grid items-center gap-5 pt-8 md:gap-x-12 md:pt-14;
+    @apply grid items-center gap-gutter pt-8 md:gap-x-10 md:pt-section;
     grid-template-columns: 1fr 36%;
     grid-template-areas: 'name portrait' 'intro intro';
   }
@@ -126,7 +141,7 @@
 
   .hero-name::after {
     content: '';
-    @apply mt-4 block h-1;
+    @apply mt-inset block h-1 md:h-[3px];
     background: var(--signature);
   }
 
@@ -144,12 +159,12 @@
     }
 
     .hero-name {
-      font-size: clamp(4rem, 7.2vw, 6.25rem);
+      font-size: clamp(4rem, 8.6vw, 5.5rem);
     }
   }
 
   .profile-link {
-    @apply display frame inline-flex items-center gap-2 px-4 py-2.5 text-xl leading-none sm:px-5 sm:text-2xl sm:leading-none;
+    @apply display frame inline-flex items-center gap-2 px-4 py-2.5 text-xl leading-none sm:px-5 sm:text-2xl sm:leading-none md:px-gutter md:py-2 md:text-card md:leading-none;
     color: var(--accent);
     background-color: color-mix(in srgb, var(--accent) 9%, var(--raised));
   }
@@ -164,7 +179,7 @@
   }
 
   .module {
-    @apply rounded-lg border-2 p-4;
+    @apply rounded-lg border-2 p-inset;
     border-color: color-mix(in srgb, var(--accent) 70%, var(--panel));
     background: color-mix(in srgb, var(--accent) 8%, var(--panel));
   }
@@ -183,13 +198,13 @@
 
   .timeline {
     @apply ml-1 border-l-2 border-line;
-    padding-left: var(--inset);
-    --inset: 1.25rem;
+    padding-left: var(--timeline-indent);
+    --timeline-indent: 1.25rem;
   }
 
   @screen sm {
     .timeline {
-      --inset: 2rem;
+      --timeline-indent: 1.75rem;
     }
   }
 
@@ -199,8 +214,8 @@
 
   .timeline > li::before {
     content: '';
-    @apply absolute top-6 size-3 -translate-x-1/2 rounded-sm bg-muted;
-    left: calc(-1 * var(--inset) - 3px);
+    @apply absolute top-6 size-3 -translate-x-1/2 rounded-sm bg-muted md:top-5 md:size-2.5;
+    left: calc(-1 * var(--timeline-indent) - 3px);
   }
 
   .timeline > .acid::before {
@@ -209,19 +224,19 @@
   }
 
   .project {
-    --glow: 0.875rem;
+    --glow: 0.75rem;
   }
 
   .filter-chip,
   .category {
-    @apply label rounded-full border px-3 py-1;
+    @apply label rounded-full border px-3 py-1 md:px-2.5;
     border-color: var(--accent);
     background-color: color-mix(in srgb, var(--accent) 9%, var(--raised));
     color: color-mix(in srgb, var(--accent) 72%, white);
   }
 
   .filter-chip {
-    @apply min-h-10 border-2;
+    @apply min-h-10 border-2 md:min-h-9;
     box-shadow:
       2px 2px 0 var(--accent),
       0 0 0.75rem color-mix(in srgb, var(--accent) 20%, transparent);
@@ -242,12 +257,12 @@
   }
 
   .ticker {
-    @apply relative bg-background py-3 text-acid sm:text-sm;
+    @apply relative bg-background py-3 text-acid sm:text-sm md:py-2.5 md:text-xs;
   }
 
   .ticker::before {
     content: '';
-    @apply absolute inset-x-0 top-0 h-1;
+    @apply absolute inset-x-0 top-0 h-1 md:h-[3px];
     background: var(--signature);
   }
 
@@ -261,7 +276,7 @@
 
   .ticker-phrases span::after {
     content: '';
-    @apply mx-6 size-4 bg-sky;
+    @apply mx-6 size-4 bg-sky md:mx-5 md:size-3.5;
     clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
   }
 

@@ -101,11 +101,24 @@ test.describe('Homepage', () => {
     await expect(home).toHaveAttribute('aria-pressed', 'true')
     await expect(cards).toHaveCount(1)
     await expect(cards.first()).toContainText('Stoke Lair')
+    const pageEnd = page.locator('#page-end')
+    await expect(pageEnd).not.toBeInViewport()
+    await expect(nav).toHaveAttribute('aria-current', 'location')
+    await page.setViewportSize({ width: 1280, height: 1200 })
+    await expect(pageEnd).toBeInViewport()
     await expect(page.locator('nav a[href="#contact"]')).toHaveAttribute('aria-current', 'location')
     await projects.getByRole('button', { name: /^all$/i }).press('Enter')
     await expect(cards).toHaveCount(count)
     await expect(home).toHaveAttribute('aria-pressed', 'false')
+    await expect(pageEnd).not.toBeInViewport()
     await expect(page.locator('nav a[href="#contact"]')).not.toHaveAttribute('aria-current')
+  })
+
+  test('fits the hero and the start of Now on a desktop screen', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.evaluate(() => document.fonts.ready)
+    await expect(page.locator('#profile')).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('#now h2')).toBeInViewport({ ratio: 1 })
   })
 
   test('keeps navigation and content within a narrow phone screen', async ({ page }) => {
@@ -129,6 +142,10 @@ test.describe('Homepage', () => {
     await expect(track).toHaveCSS('animation-play-state', 'paused')
     await page.getByRole('button', { name: /resume ticker/i }).click()
     await expect(track).toHaveCSS('animation-play-state', 'running')
+    await page.evaluate(() => {
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })
+    })
+    await page.getByRole('link', { name: /source/i }).click({ trial: true })
   })
 
   test('focuses the skip link first and shows keyboard focus on header and hero links', async ({

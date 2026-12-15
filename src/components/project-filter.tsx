@@ -16,7 +16,11 @@ export function ProjectFilter() {
 
   return (
     <>
-      <div role="group" aria-label={labels.filter} className="mb-7 flex flex-wrap gap-3">
+      <div
+        role="group"
+        aria-label={labels.filter}
+        className="mb-7 flex flex-wrap gap-3 md:mb-6 md:gap-2.5"
+      >
         <button
           type="button"
           className="filter-chip"
@@ -42,13 +46,13 @@ export function ProjectFilter() {
           </button>
         ))}
       </div>
-      <div className="space-y-9">
+      <div className="space-y-9 md:space-y-8">
         {visible.map(({ key, label, items }) => (
           <div key={key} style={accent(key)}>
             {state.view === 'all' && (
               <h3 className="label mb-3 text-sm text-[color:var(--accent)]">{label}</h3>
             )}
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid gap-gutter sm:grid-cols-2 lg:grid-cols-3">
               {items.map((project) => (
                 <ProjectCard
                   key={project.name}
