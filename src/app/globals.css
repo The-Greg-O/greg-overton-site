@@ -158,9 +158,7 @@
     @apply text-background;
     background-color: var(--accent);
   }
-}
 
-@layer components {
   .period {
     @apply w-fit rounded-full font-mono text-xs text-muted sm:border sm:border-line sm:bg-raised sm:px-3 sm:py-1;
   }
@@ -209,9 +207,7 @@
     @apply bg-acid;
     box-shadow: 0 0 1rem var(--acid);
   }
-}
 
-@layer components {
   .project {
     --glow: 0.875rem;
   }
@@ -246,7 +242,7 @@
   }
 
   .ticker {
-    @apply relative overflow-hidden bg-background py-3 text-acid sm:text-sm;
+    @apply relative bg-background py-3 text-acid sm:text-sm;
   }
 
   .ticker::before {

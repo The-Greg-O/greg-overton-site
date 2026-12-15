@@ -10,14 +10,16 @@ export function Ticker() {
 
   return (
     <div className="ticker label">
-      <div className="ticker-track" style={{ animationPlayState: state.status }}>
-        {[false, true].map((duplicate) => (
-          <div key={String(duplicate)} aria-hidden={duplicate} className="ticker-phrases">
-            {tickerPhrases.map((phrase) => (
-              <span key={phrase}>{phrase}</span>
-            ))}
-          </div>
-        ))}
+      <div className="overflow-hidden motion-safe:mr-14">
+        <div className="ticker-track" style={{ animationPlayState: state.status }}>
+          {[false, true].map((duplicate) => (
+            <div key={String(duplicate)} aria-hidden={duplicate} className="ticker-phrases">
+              {tickerPhrases.map((phrase) => (
+                <span key={phrase}>{phrase}</span>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
       <button
         type="button"
