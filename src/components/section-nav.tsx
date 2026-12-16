@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useReducer } from 'react'
+import { watchMobileHeader } from '@/components/mobile-header'
 import { labels, sections, type SectionId } from '@/lib/constants'
 import { activeSection, navigate } from '@/lib/navigation'
 
@@ -15,6 +16,7 @@ export function SectionNav() {
     const end = document.getElementById('page-end')
     if (!header || !end || typeof IntersectionObserver === 'undefined') return
 
+    const stopWatching = watchMobileHeader(header)
     const targets = new Map<Element, SectionId>()
     for (const { id } of sections) {
       const element = document.getElementById(id)
@@ -50,6 +52,7 @@ export function SectionNav() {
     window.addEventListener('resize', observeBand)
 
     return () => {
+      stopWatching()
       window.removeEventListener('resize', observeBand)
       resize.disconnect()
       band?.disconnect()
