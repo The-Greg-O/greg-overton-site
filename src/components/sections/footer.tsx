@@ -3,8 +3,8 @@ import { Ticker } from '@/components/ticker'
 
 export function Footer() {
   return (
-    <footer className="relative mt-section border-t border-line bg-background">
-      <div className="shell label flex flex-wrap justify-between gap-inset py-6 text-muted motion-safe:pb-20 md:pt-5 md:motion-safe:pb-16 md:motion-reduce:pb-5">
+    <div className="relative mt-section border-t border-line bg-background">
+      <footer className="shell label flex flex-wrap justify-between gap-inset py-6 text-muted md:pt-5 md:motion-safe:pb-16 md:motion-reduce:pb-5">
         <span>
           © {siteConfig.copyrightYear} {siteConfig.name}
         </span>
@@ -20,9 +20,9 @@ export function Footer() {
         >
           {labels.source} <span aria-hidden>↗</span>
         </a>
-      </div>
+      </footer>
       <Ticker />
       <span id="page-end" aria-hidden className="absolute bottom-0 left-0 size-px" />
-    </footer>
+    </div>
   )
 }
