@@ -20,13 +20,7 @@
     --gutter: 1.25rem;
     --section-gap: 3.5rem;
     --edge-strength: 100%;
-    --header-height: 7.25rem;
-  }
-
-  @screen sm {
-    :root {
-      --header-height: 6.5rem;
-    }
+    --header-height: 4rem;
   }
 
   @screen md {
@@ -42,7 +36,11 @@
 
   html {
     color-scheme: dark;
-    scroll-padding-block: calc(var(--header-height) + 1.25rem) 4rem;
+    scroll-padding-top: calc(var(--header-height) + 1.25rem);
+
+    @screen md {
+      scroll-padding-bottom: 4rem;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -120,7 +118,7 @@
   }
 
   .nav-link {
-    @apply flex min-h-8 flex-1 items-center justify-center rounded-full px-2 text-xs hover:text-sky sm:px-4 sm:text-sm md:px-inset md:text-xs;
+    @apply flex min-h-10 flex-auto items-center justify-center rounded-full px-0.5 text-xs hover:text-sky max-md:min-w-10 max-md:tracking-normal sm:px-4 sm:text-sm md:min-h-8 md:flex-1 md:px-inset md:text-xs;
   }
 
   .nav-link[aria-current] {
@@ -322,7 +320,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .ticker {
-      @apply fixed inset-x-0 bottom-0 z-10;
+      @apply md:fixed md:inset-x-0 md:bottom-0 md:z-10;
     }
 
     .ticker-track {

@@ -60,7 +60,7 @@ export function SectionNav() {
   return (
     <nav
       aria-label={labels.navigation}
-      className="frame sky label order-last flex w-full p-1 sm:order-none sm:w-auto"
+      className="frame sky label flex flex-1 p-0.5 sm:flex-none md:p-1"
     >
       {sections.map(({ id, label }) => (
         <a
