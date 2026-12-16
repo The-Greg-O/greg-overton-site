@@ -5,19 +5,26 @@ export interface Project {
   note?: string
 }
 
+export const themeColors = {
+  marine: '#2bace2',
+  rocketry: '#ff4f00',
+  ai: '#af73ff',
+  home: '#b9f24b',
+  range: '#de3cb3',
+} as const
+
+export type ThemeKey = keyof typeof themeColors
+
 export interface ProjectTheme {
-  key: string
+  key: ThemeKey
   label: string
-  blurb?: string
   items: Project[]
 }
 
 export const projectThemes: ProjectTheme[] = [
   {
     key: 'marine',
-    label: 'Marine & sailing systems',
-    blurb:
-      'A coherent stack for the sailboat — plumbing at the bottom, domain reasoning in the middle, AI at the top.',
+    label: 'Marine & sailing',
     items: [
       {
         name: 'SV Afterglow Data Hub',
@@ -70,8 +77,7 @@ export const projectThemes: ProjectTheme[] = [
   },
   {
     key: 'ai',
-    label: 'AI & agentic tooling',
-    blurb: 'Agents, integrations, and workflows that do real work on real systems.',
+    label: 'AI & agentic',
     items: [
       {
         name: 'TokenBurner',
@@ -115,7 +121,6 @@ export const projectThemes: ProjectTheme[] = [
   {
     key: 'range',
     label: 'Side quests',
-    blurb: 'The things that sit outside the main threads — and keep the main threads honest.',
     items: [
       {
         name: 'Sandy',

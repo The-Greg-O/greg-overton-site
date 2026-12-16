@@ -5,12 +5,6 @@ const [addressLocality, addressRegion] = siteConfig.author.location
   .split(',')
   .map((part) => part.trim())
 
-/**
- * schema.org `@graph` describing the site's primary entity (Person), the
- * WebSite, and the ProfilePage. Populated entirely from the existing content
- * models so it can never drift from what the page renders. Exported separately
- * from the component so it can be unit-tested as plain data.
- */
 export const personWebsiteGraph = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -36,15 +30,7 @@ export const personWebsiteGraph = {
         '@type': 'CollegeOrUniversity',
         name: education.school,
       },
-      knowsAbout: [
-        'Internet of Things',
-        'Edge computing',
-        'Machine learning',
-        'Agentic AI',
-        'Systems integration',
-        'Sailing technology',
-        'Rocketry',
-      ],
+      knowsAbout: siteConfig.author.topics,
       sameAs: [siteConfig.author.github, siteConfig.author.linkedin],
     },
     {

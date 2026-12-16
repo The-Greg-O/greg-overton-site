@@ -1,3 +1,5 @@
+import { siteConfig } from '@/lib/constants'
+
 export interface Role {
   title: string
   company: string
@@ -5,50 +7,45 @@ export interface Role {
   period: string
   summary?: string
   highlights?: string[]
-  current?: boolean
-  defaultOpen?: boolean
 }
 
-export const currentRole: Role = {
-  title: 'Head of Research Engineering',
-  company: 'Butlr Technologies',
-  companyUrl: 'https://butlr.com',
-  period: 'Jan 2026 — present',
+export const currentRole = {
+  title: 'Sr AI Infrastructure Engineer',
+  company: siteConfig.author.employerName,
+  companyUrl: siteConfig.author.employerUrl,
+  period: 'Jul 2026 — present',
   summary:
-    'I lead Butlr’s research engineering function, owning the path from concept through production for new technical capabilities across edge systems, data infrastructure, ML, and AI-native operations.',
+    'I guide Stoke Space’s adoption of AI and the strategic decisions that come with it: the infrastructure, tooling, and know-how that put AI to work across a company building fully reusable rockets.',
   highlights: [
-    'Pioneer the adoption of emerging technologies (AI, infrastructure, developer tooling), rapidly prototyping and evaluating new approaches for technical and commercial viability.',
-    'Design and unify cross-domain systems, integrating firmware, ingest, ML, and user-facing platforms into cohesive, scalable architectures.',
-    'Architect core platform infrastructure, including the edge-to-cloud ingest rearchitecture (MQTT-based, durable buffering, per-tenant routing) to support reliability at fleet scale.',
-    'Build AI-native operational systems, including agentic tooling, persistent Slack-based diagnostic agents, and Butlr’s open-source MCP server.',
-    'Lead the development and productionization of sensing and detection systems, including the Rust-based reimplementation of core algorithms for performance and reliability.',
-    'Translate exploratory research into production-grade systems, applying disciplined experimentation to validate scalability, cost, and business impact before deployment.',
-    'Act as the technical bridge across Engineering, Product, and customer-facing teams, ensuring new capabilities deliver real-world value and are maintainable in production.',
+    'Enablement: Help engineers and teams across Stoke use AI tools well, so early experiments become everyday practice.',
+    'Tooling: Build and run the AI infrastructure behind that work, including MCP servers, plugins, and agent harnesses that connect models to Stoke’s systems and data.',
+    'Frontier applications: Explore what comes next, from physical AI to large agent swarms and agentic data analytics.',
   ],
-  current: true,
-}
+} satisfies Role
+
+export const currentModules = currentRole.highlights.map((highlight, index) => {
+  const separator = highlight.indexOf(':')
+  if (separator < 1) throw new Error('Current role highlights need a label before the colon')
+  const number = String(index + 1).padStart(2, '0')
+  return {
+    label: `${number} // ${highlight.slice(0, separator)}`,
+    body: highlight.slice(separator + 1).trim(),
+  }
+})
 
 export const priorRoles: Role[] = [
   {
-    title: 'Principal Product & Solution Architect',
+    title: 'Head of Research Engineering',
     company: 'Butlr Technologies',
     companyUrl: 'https://butlr.com',
-    period: 'Jun 2023 — Dec 2025',
+    period: 'Nov 2022 — Jul 2026',
+    summary:
+      'Joined as Field Applications Engineer in 2022 and grew into leading Butlr’s research engineering function, owning the path from concept through production across edge systems, data infrastructure, ML, and AI-native operations.',
     highlights: [
-      'Defined and drove product and solution architecture strategy, aligning with Butlr\u2019s mission for smarter, people-aware buildings.',
-      'Bridged Engineering, Product, Sales, and Customer Success teams to translate customer needs into delivery.',
-      'Led end-to-end implementation of bespoke customer solutions for enterprise accounts.',
-    ],
-    defaultOpen: true,
-  },
-  {
-    title: 'Field Applications Engineer',
-    company: 'Butlr Technologies',
-    companyUrl: 'https://butlr.com',
-    period: 'Nov 2022 — Jun 2023',
-    highlights: [
-      'Owned product development efforts for Butlr\u2019s three largest software and hardware deployments — 50% of the total installed base.',
-      'Built outcome-based roadmaps tied to customer requirements rather than feature velocity.',
+      'Architected the edge-to-cloud ingest rearchitecture (MQTT-based, durable buffering, per-tenant routing) for reliability at fleet scale.',
+      'Built AI-native operational systems, including agentic tooling, persistent Slack-based diagnostic agents, and Butlr\u2019s open-source MCP server.',
+      'Led the Rust-based reimplementation of core sensing and detection algorithms for performance and reliability.',
+      'Prototyped and evaluated emerging technologies, turning exploratory research into production systems once scale, cost, and business impact were proven.',
     ],
   },
   {
@@ -83,7 +80,6 @@ export const priorRoles: Role[] = [
       'Section Chief, Nuclear Detonation Detection — managed the NUDET payload for a 34-satellite fleet including GPS Block III.',
       'S&T Portfolio Manager, F-35 Joint Program Office — $45M portfolio spanning 16 cutting-edge manufacturing, software, and production programs.',
     ],
-    defaultOpen: true,
   },
 ]
 

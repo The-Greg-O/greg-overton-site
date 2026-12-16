@@ -1,36 +1,38 @@
 import type { Config } from 'tailwindcss'
 
 const config: Config = {
-  content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ['./src/**/*.{ts,tsx}'],
   darkMode: 'class',
   theme: {
     extend: {
+      spacing: {
+        inset: 'var(--inset)',
+        gutter: 'var(--gutter)',
+        section: 'var(--section-gap)',
+      },
+      fontSize: {
+        copy: '0.9375rem',
+        card: ['1.3125rem', '1.25'],
+        role: ['1.625rem', '1.15'],
+        section: ['2rem', '1.1'],
+      },
       fontFamily: {
+        display: ['var(--font-display)', 'Impact', 'sans-serif'],
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       colors: {
-        background: 'hsl(var(--bg-0))',
-        foreground: 'hsl(var(--fg))',
-        'fg-dim': 'hsl(var(--fg-dim))',
-        'fg-mute': 'hsl(var(--fg-mute))',
-        'fg-ghost': 'hsl(var(--fg-ghost))',
-        teal: 'hsl(var(--teal))',
-        'teal-soft': 'hsl(var(--teal-soft))',
-        violet: 'hsl(var(--violet))',
-      },
-      borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
+        background: 'var(--background)',
+        raised: 'var(--raised)',
+        panel: 'var(--panel)',
+        line: 'var(--line)',
+        foreground: 'var(--foreground)',
+        muted: 'var(--muted)',
+        acid: 'var(--acid)',
+        sky: 'var(--sky)',
       },
     },
   },
-  plugins: [],
 }
 
 export default config

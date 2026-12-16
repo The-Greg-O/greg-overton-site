@@ -19,3 +19,27 @@ test.describe('Sitemap', () => {
     expect(await response.text()).toContain('Sitemap: https://gregoverton.com/sitemap.xml')
   })
 })
+
+test('publishes the full project list and current role in llms.txt', async ({ request }) => {
+  const response = await request.get('/llms.txt')
+  expect(response.ok()).toBe(true)
+  const text = await response.text()
+  expect(text).toContain('Sr AI Infrastructure Engineer at Stoke Space')
+  expect(text).toContain('SV Afterglow Data Hub')
+  expect(text).toContain('Foundry')
+})
+
+test('serves the social preview and icons at their declared dimensions', async ({ request }) => {
+  for (const [route, width, height] of [
+    ['/opengraph-image', 1200, 630],
+    ['/icon', 32, 32],
+    ['/apple-icon', 180, 180],
+  ] as const) {
+    const response = await request.get(route)
+    expect(response.ok()).toBe(true)
+    expect(response.headers()['content-type']).toContain('image/png')
+    const png = await response.body()
+    expect(png.readUInt32BE(16)).toBe(width)
+    expect(png.readUInt32BE(20)).toBe(height)
+  }
+})

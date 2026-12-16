@@ -1,42 +1,27 @@
-import { siteConfig } from '@/lib/constants'
-import { SectionLabel } from '@/components/section-label'
+import Image from 'next/image'
+import { ProfileLinks } from '@/components/profile-links'
+import { Section } from '@/components/section'
+import { portrait } from '@/data/photos'
+import { labels } from '@/lib/constants'
 
 export function ContactSection() {
   return (
-    <section aria-labelledby="signal-heading">
-      <SectionLabel id="signal" index="04" name="Signal" stamp="Get in touch" />
-      <div className="relative mt-7">
-        <div className="surface-glass signal-backdrop relative overflow-hidden rounded-2xl px-10 py-10">
-          <span aria-hidden className="corner corner-tl" />
-          <span aria-hidden className="corner corner-br" />
-
-          <h3 className="m-0 mb-2.5 font-sans text-[32px] font-light tracking-[-0.02em] text-[#eef4f8]">
-            Get in touch
-          </h3>
-          <p className="mb-[22px] max-w-[520px] text-[15px] leading-[1.55] text-fg-dim">
-            LinkedIn and GitHub are the best ways to reach me.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <a
-              className="chip primary"
-              href={siteConfig.author.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="arr">→</span> LinkedIn
-            </a>
-            <a
-              className="chip"
-              href={siteConfig.author.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="arr">→</span> GitHub
-            </a>
-          </div>
+    <Section id="contact">
+      <div className="frame grid grid-cols-[auto_1fr] items-center gap-gutter p-5 lg:grid-cols-[auto_1fr_auto]">
+        <Image
+          src={portrait.src}
+          alt={portrait.alt}
+          width={portrait.width}
+          height={portrait.height}
+          sizes="(min-width: 40rem) 7rem, 5rem"
+          className="frame size-20 rounded-none object-cover sm:row-span-2 sm:size-28 lg:row-span-1"
+          style={{ objectPosition: portrait.position }}
+        />
+        <p className="text-lg md:text-base">{labels.contact}</p>
+        <div className="col-span-2 sm:col-span-1">
+          <ProfileLinks />
         </div>
       </div>
-    </section>
+    </Section>
   )
 }

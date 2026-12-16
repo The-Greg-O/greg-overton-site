@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
-import { geistSans, jetbrainsMono } from '@/lib/fonts'
+import { barlow, plex, jetbrainsMono } from '@/lib/fonts'
 import { siteConfig } from '@/lib/constants'
 import { currentRole } from '@/data/roles'
 import { JsonLd } from '@/components/json-ld'
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   creator: siteConfig.author.name,
   openGraph: {
     type: 'profile',
-    firstName: 'Greg',
-    lastName: 'Overton',
-    username: 'The-Greg-O',
+    firstName: siteConfig.author.firstName,
+    lastName: siteConfig.author.lastName,
+    username: siteConfig.author.username,
     locale: 'en_US',
     url: siteConfig.url,
     title: titleDefault,
@@ -32,8 +32,6 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: titleDefault,
     description: siteConfig.description,
-    // No twitter:creator/site handle — Greg keeps no public X/Twitter presence;
-    // LinkedIn and GitHub (siteConfig.author) are the canonical profiles.
   },
   robots: {
     index: true,
@@ -42,7 +40,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#03040a',
+  themeColor: '#08090c',
   width: 'device-width',
   initialScale: 1,
   colorScheme: 'dark',
@@ -55,7 +53,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${jetbrainsMono.variable} font-sans`}>
+      <body className={`${barlow.variable} ${plex.variable} ${jetbrainsMono.variable} font-sans`}>
         <JsonLd />
         {children}
         <Analytics />
