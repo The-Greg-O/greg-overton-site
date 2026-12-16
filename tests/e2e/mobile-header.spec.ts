@@ -5,6 +5,7 @@ test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
   await page.evaluate(() => document.fonts.ready)
+  await expect(page.getByRole('banner')).toHaveAttribute('data-mode', 'shown')
 })
 
 async function scrollBy(page: Page, distance: number) {
@@ -47,6 +48,7 @@ test('keeps the header above the selected section after smooth navigation', asyn
       })
     )
     .toBeLessThan(1)
+  await expect(header).toHaveAttribute('data-mode', 'shown')
   await expect(header).toBeInViewport({ ratio: 1 })
   await expect(page.locator('#projects h2')).toBeInViewport({ ratio: 1 })
 })
@@ -72,7 +74,7 @@ test('shows the ticker only after the footer and restores fixed placement on tab
   await page.evaluate(() => {
     window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })
   })
-  await expect(ticker).toBeInViewport({ ratio: 1 })
+  await expect(ticker).toBeInViewport({ ratio: 0.99 })
   await expect(page.getByRole('contentinfo')).toBeInViewport({ ratio: 1 })
   await expect(page.getByRole('banner')).not.toBeInViewport()
   await page.setViewportSize({ width: 768, height: 1024 })

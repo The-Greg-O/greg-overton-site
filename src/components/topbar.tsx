@@ -4,7 +4,7 @@ import { siteConfig } from '@/lib/constants'
 export function Topbar() {
   const { firstName, lastName, location, coordinates } = siteConfig.author
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-background max-md:flex max-md:min-h-[var(--header-height)] max-md:data-[hidden]:-translate-y-full max-md:motion-safe:transition-transform">
+    <header className="sticky top-0 z-20 border-b border-line bg-background max-md:flex max-md:min-h-[var(--header-height)] max-md:data-[mode=hidden]:-translate-y-full max-md:motion-safe:transition-transform">
       <div className="shell flex items-center gap-3 max-md:pb-1 max-sm:px-3 sm:gap-x-6 md:min-h-[var(--header-height)] md:flex-wrap md:gap-x-5 md:gap-y-2 md:py-2.5">
         <a
           href="#main"

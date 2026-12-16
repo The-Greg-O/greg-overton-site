@@ -19,41 +19,38 @@ export function watchMobileHeader(header: HTMLElement) {
 function trackScroll(header: HTMLElement) {
   const controller = new AbortController()
   const { signal } = controller
+  const supportsScrollEnd = Reflect.has(window, 'onscrollend')
   let height = header.offsetHeight
   let frame = 0
-  let idleFrame = 0
+  let idleTimer: number | undefined
   let state: HeaderState = header.matches(':focus-within')
     ? { mode: 'focused' }
     : { mode: 'shown', low: window.scrollY }
 
+  header.dataset['mode'] = state.mode
+
   function dispatch(event: HeaderEvent) {
     const next = updateHeader(state, event)
-    if (next.mode !== state.mode) header.toggleAttribute('data-hidden', next.mode === 'hidden')
+    if (next.mode !== state.mode) header.dataset['mode'] = next.mode
     state = next
   }
 
   function settle() {
-    window.cancelAnimationFrame(idleFrame)
+    window.clearTimeout(idleTimer)
     if (state.mode === 'navigating') dispatch({ type: 'settle', y: window.scrollY })
-  }
-
-  function settleWhenIdle() {
-    window.cancelAnimationFrame(idleFrame)
-    let framesLeft = 4
-    const check = () => {
-      if (--framesLeft === 0) settle()
-      else idleFrame = window.requestAnimationFrame(check)
-    }
-    idleFrame = window.requestAnimationFrame(check)
   }
 
   function sample() {
     frame = 0
     dispatch({ type: 'scroll', y: window.scrollY, height })
+  }
+
+  function onScroll() {
     if (state.mode === 'navigating') {
-      if ('onscrollend' in window) window.cancelAnimationFrame(idleFrame)
-      else settleWhenIdle()
+      window.clearTimeout(idleTimer)
+      if (!supportsScrollEnd) idleTimer = window.setTimeout(settle, 200)
     }
+    if (!frame) frame = window.requestAnimationFrame(sample)
   }
 
   const resize = new ResizeObserver(() => {
@@ -61,13 +58,7 @@ function trackScroll(header: HTMLElement) {
   })
   resize.observe(header)
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!frame) frame = window.requestAnimationFrame(sample)
-    },
-    { passive: true, signal }
-  )
+  window.addEventListener('scroll', onScroll, { passive: true, signal })
   window.addEventListener('scrollend', settle, { signal })
   header.addEventListener(
     'focusin',
@@ -88,7 +79,8 @@ function trackScroll(header: HTMLElement) {
     (event) => {
       if (event.target instanceof Element && event.target.closest('a[href^="#"]')) {
         dispatch({ type: 'navigate' })
-        settleWhenIdle()
+        window.clearTimeout(idleTimer)
+        idleTimer = window.setTimeout(settle, 750)
       }
     },
     { signal }
@@ -98,7 +90,7 @@ function trackScroll(header: HTMLElement) {
     controller.abort()
     resize.disconnect()
     window.cancelAnimationFrame(frame)
-    window.cancelAnimationFrame(idleFrame)
-    header.removeAttribute('data-hidden')
+    window.clearTimeout(idleTimer)
+    delete header.dataset['mode']
   }
 }
