@@ -63,6 +63,10 @@ the same font file.
 
 Use the responsive `inset`, `gutter` and `section` spacing tokens for card padding and gaps.
 Keep body copy at least 15px and preserve mobile type sizes when adjusting the desktop layout.
+Keep the mobile header height in sync with `--header-height`. Scroll padding and section tracking
+use the full header height even when the header slides out of view. Keep the ticker in normal
+flow below `md`.
+
 Photo sources, dimensions, captions and crop positions live in `src/data/photos.ts`. Use square
 corners and neutral frames for photos. Only the hero caricature is preloaded.
 

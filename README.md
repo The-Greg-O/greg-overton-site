@@ -14,6 +14,11 @@ The dark portfolio pairs a faint carbon weave with solid offset shadows. Green m
 Each project category has a distinct outline and a text label. The project filters are keyboard
 accessible, and the footer ticker can be paused. It stays still when reduced motion is enabled.
 
+Below the `md` breakpoint, the header fits in one row and the ticker follows the footer. Scrolling
+down hides the header. Scrolling up, focusing a link or navigating to a section brings it back.
+The header stays visible near the top and while a link has focus. Reduced motion disables the
+slide transition.
+
 - Edit roles and education in `src/data/roles.ts`. The first colon in each current highlight
   separates its module heading from the body.
 - Edit projects and their category colors in `src/data/projects.ts`. The All view groups projects
